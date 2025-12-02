@@ -9,3 +9,6 @@ use App\Http\Controllers\ArticleController;
 
 Route::get('/', fn() => redirect()->route('articles.index'));
 Route::resource('articles', ArticleController::class)->except(['show']);
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
