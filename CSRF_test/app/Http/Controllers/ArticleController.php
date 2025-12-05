@@ -55,11 +55,12 @@ class ArticleController extends Controller
     public function destroy(Article $article): RedirectResponse
     {
         if (! Gate::allows('delete-article', $article)) {
-            abort(403);
+        abort(403);
         }
-        
+
+        // Suppression autorisée :
         $article->delete();
-        return redirect()->route('articles.index')
-            ->with('status', '🗑️ Article supprimé.');
+
+        return redirect()->back()->with('status', 'Article supprimé avec succès.');
     }
 }

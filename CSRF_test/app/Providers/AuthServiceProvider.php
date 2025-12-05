@@ -4,12 +4,14 @@ namespace App\Providers;
 
 use App\Models\Article;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\ServiceProvider;
+use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 
-class AuthServiceProvidercls extends ServiceProvider
+class AuthServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
+        $this->registerPolicies();
+        
         Gate::define('create-article', function ($user) {
             // Auteur = is_admin = false → peut créer
             // Admin  = is_admin = true  → ne peut pas créer
