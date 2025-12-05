@@ -50,9 +50,26 @@
                             @endif
                         @else
                             <li class="nav-item dropdown">
-                                <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                    {{ Auth::user()->name }}
-                                </a>
+                                <div id="navbarDropdown" class="nav-link dropdown-toggle d-flex align-items-center"
+                                    role="button" data-bs-toggle="dropdown" aria-expanded="false">
+
+                                    @auth
+                                        <div class="d-flex align-items-center gap-2">
+
+                                            <span class="text-muted small">
+                                                Bonjour, {{ Auth::user()->name }}
+                                            </span>
+
+                                            @if (Auth::user()->is_admin)
+                                                <span class="badge bg-danger">Admin</span>
+                                            @else
+                                                <span class="badge bg-primary">Auteur</span>
+                                            @endif
+
+                                        </div>
+                                    @endauth
+
+                                </div>
 
                                 <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
                                     <a class="dropdown-item" href="{{ route('logout') }}"
@@ -70,9 +87,10 @@
                     </ul>
                 </div>
             </div>
+            
         </nav>
 
-        <main class="py-4">
+        <main class="p-5">
             @yield('content')
         </main>
     </div>
